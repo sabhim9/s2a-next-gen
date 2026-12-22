@@ -1,0 +1,10 @@
+# S2A Next Gen — Backend Dependencies
+# Verified pairing: Django 6.0.x <-> django-mongodb-backend 6.0.x (Python 3.14 compatible)
+Django>=6.0,<6.1
+django-mongodb-backend==6.0.*
+djangorestframework>=3.16,<4.0
+djangorestframework-simplejwt>=5.5,<6.0
+django-cors-headers>=4.7,<5.0
+python-dotenv>=1.0,<2.0
+cryptography>=44.0
+Pillow>=11.0

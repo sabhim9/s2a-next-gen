@@ -1,0 +1,42 @@
+# S2A Next Gen — Render Blueprint (Backend API + Frontend SPA)
+# Connect MongoDB Atlas via MONGODB_URI in the Render Dashboard.
+services:
+  - type: web
+    name: s2a-next-gen-api
+    runtime: docker
+    rootDir: s2a-next-gen/backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health/
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_NAME
+        value: s2a_next_gen
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+
+  - type: web
+    name: s2a-next-gen-web
+    runtime: static
+    rootDir: s2a-next-gen/frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false
